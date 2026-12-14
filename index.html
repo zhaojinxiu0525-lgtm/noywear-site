@@ -992,6 +992,120 @@
       .charq .ch{opacity:1!important}
       #ov-menu{transition:none}
     }
+
+    /* Capsule 01 shop preview */
+    .capsule-toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; align-items: center;
+    }
+    .capsule-tab {
+      border: 1px solid var(--line); background: rgba(255,250,244,0.85); color: var(--muted);
+      padding: 8px 18px; border-radius: 999px; font-size: 12px; letter-spacing: 0.08em;
+      cursor: pointer; transition: all .25s ease;
+    }
+    .capsule-tab:hover { border-color: var(--sage); color: var(--ink); }
+    .capsule-tab.is-active {
+      background: var(--garden); border-color: var(--garden); color: var(--paper);
+    }
+    .capsule-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px;
+    }
+    @media (max-width: 1080px) {
+      .capsule-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .capsule-grid { grid-template-columns: 1fr; }
+    }
+    .capsule-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 2px;
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .capsule-card:hover {
+      transform: translateY(-3px); border-color: var(--lilac);
+      box-shadow: 0 16px 42px rgba(154,127,166,0.12);
+    }
+    .capsule-card.is-hidden { display: none; }
+    .capsule-media {
+      position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--cream);
+    }
+    .capsule-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: none !important; transition: transform .7s ease;
+    }
+    .capsule-card:hover .capsule-media img { transform: scale(1.03); }
+    .capsule-badges {
+      position: absolute; top: 12px; left: 12px; z-index: 2;
+      display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none;
+    }
+    .capsule-badge {
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,250,244,0.88); color: var(--ink);
+      border: 1px solid rgba(44,50,44,0.12); backdrop-filter: blur(6px);
+    }
+    .capsule-badge.dopamine {
+      background: linear-gradient(120deg, rgba(247,227,138,0.92), rgba(228,187,182,0.92), rgba(169,207,232,0.92));
+      color: #2c322c; border-color: rgba(44,50,44,0.1);
+    }
+    .capsule-color-pill {
+      position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2;
+      padding: 6px 10px; border-radius: 6px; font-size: 11px; letter-spacing: 0.04em;
+      background: rgba(44,50,44,0.72); color: #fffaf4; backdrop-filter: blur(6px);
+      display: none;
+    }
+    .capsule-color-pill.show { display: block; }
+    .capsule-body {
+      padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; gap: 10px;
+    }
+    .capsule-cat {
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+    }
+    .capsule-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 23px; font-weight: 400; line-height: 1.18; color: var(--ink);
+    }
+    .capsule-desc {
+      font-size: 13px; color: var(--muted); line-height: 1.65; flex: 1;
+    }
+    .capsule-swatches-wrap {
+      padding-top: 8px; border-top: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .capsule-color-line {
+      font-size: 11px; color: var(--muted); display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap;
+    }
+    .capsule-color-line strong { color: var(--ink); font-weight: 500; }
+    .capsule-swatches {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .capsule-swatch {
+      width: 20px; height: 20px; border-radius: 50%; cursor: pointer;
+      border: 1px solid rgba(44,50,44,0.2); padding: 0;
+      transition: transform .2s ease;
+    }
+    .capsule-swatch:hover { transform: scale(1.14); }
+    .capsule-swatch[aria-pressed="true"] {
+      outline: 2px solid var(--ink); outline-offset: 2px;
+    }
+    .capsule-reserve {
+      margin-top: 6px; width: 100%; padding: 10px 14px; border-radius: 2px;
+      border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      cursor: pointer; transition: all .25s ease; text-align: center;
+    }
+    .capsule-reserve:hover {
+      background: var(--garden); border-color: var(--garden); color: var(--paper);
+    }
+    @keyframes notePulse {
+      0% { box-shadow: 0 0 0 0 rgba(154,127,166,0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(154,127,166,0); }
+      100% { box-shadow: 0 0 0 0 rgba(154,127,166,0); }
+    }
+    #note.is-highlighted {
+      border-bottom-color: var(--garden);
+      background: rgba(233,223,239,0.28);
+      animation: notePulse 1.1s ease 2;
+    }
 </style>
 <script src="assets/i18n.js"></script></head>
 <body>
@@ -1189,10 +1303,192 @@
 <section aria-labelledby="shop-title" class="section tight reveal" id="shop">
 <div class="section-head">
 <div>
-<p class="section-label" data-i18n="shop.label">Shop</p>
-<h2 data-i18n="shop.title" id="shop-title">Opening soon</h2>
+<p class="section-label" data-i18n="shop.label">Shop · Capsule 01</p>
+<h2 data-i18n="shop.title" id="shop-title">Concept preview</h2>
 </div>
-<p data-i18n="shop.lead">The store arrives with the first drop. Until then, ask for a Private Client preview—no checkout on this page.</p>
+<p data-i18n="shop.lead">Knitwear and garden-toned accessories in quiet neutrals and joyful Monet dopamine palettes. Concept designs only—reserve your favourite piece and colourway before sampling.</p>
+</div>
+<div class="capsule-toolbar" role="tablist" aria-label="Capsule categories">
+<button class="capsule-tab is-active" data-filter="all" data-i18n="shop.tab.all" type="button">All (7)</button>
+<button class="capsule-tab" data-filter="knit" data-i18n="shop.tab.knit" type="button">Knitwear (4)</button>
+<button class="capsule-tab" data-filter="acc" data-i18n="shop.tab.acc" type="button">Scarf · Hat · Socks (3)</button>
+<button class="capsule-tab" data-filter="dopamine" data-i18n="shop.tab.dopamine" type="button">Dopamine Edit (6)</button>
+</div>
+<div class="capsule-grid" id="capsule-grid">
+<article class="capsule-card" data-cats="knit dopamine" data-piece="01">
+<div class="capsule-media">
+<div class="capsule-badges">
+<span class="capsule-badge" data-i18n="shop.badge.concept">Concept Preview</span>
+<span class="capsule-badge dopamine" data-i18n="shop.badge.dopamine">Dopamine</span>
+</div>
+<img alt="Draped Scarf Ribbed Knit" loading="lazy" src="assets/capsule/01-scarf-knit-cream.jpg"/>
+<div class="capsule-color-pill"></div>
+</div>
+<div class="capsule-body">
+<span class="capsule-cat" data-i18n="shop.p1.cat">01 · Knitwear</span>
+<h3 class="capsule-title" data-i18n="shop.p1.name">Draped Scarf Ribbed Knit</h3>
+<p class="capsule-desc" data-i18n="shop.p1.desc">Fine vertical-ribbed merino knit with an integrated wrap scarf panel—effortless drape in cream or butter-sky.</p>
+<div class="capsule-swatches-wrap">
+<div class="capsule-color-line"><span data-i18n="shop.colorway.label">Colour</span>: <strong class="capsule-color-name">Ivory Cream</strong></div>
+<div class="capsule-swatches">
+<button aria-label="Ivory Cream" aria-pressed="true" class="capsule-swatch" data-img="assets/capsule/01-scarf-knit-cream.jpg" data-name-en="Ivory Cream" data-name-zh="奶油象牙白" data-variant="photo" style="background:#f4ece0" type="button"></button>
+<button aria-label="Butter Yellow x Sky Blue" aria-pressed="false" class="capsule-swatch" data-name-en="Butter Yellow × Sky Blue Trim (Edition)" data-name-zh="奶油鹅黄 × 晴空蓝滚边（色卡可选）" data-variant="swatch" style="background:linear-gradient(135deg,#f3df8a 55%,#9bc4e2 55%)" type="button"></button>
+<button aria-label="Muted Sage" aria-pressed="false" class="capsule-swatch" data-name-en="Muted Sage (Edition)" data-name-zh="雾鼠尾草绿（色卡可选）" data-variant="swatch" style="background:#9faf90" type="button"></button>
+</div>
+</div>
+<button class="capsule-reserve" data-i18n="shop.reserve" type="button">Reserve interest</button>
+</div>
+</article>
+
+<article class="capsule-card" data-cats="knit" data-piece="02">
+<div class="capsule-media">
+<div class="capsule-badges">
+<span class="capsule-badge" data-i18n="shop.badge.concept">Concept Preview</span>
+</div>
+<img alt="Sculptural Folded-Collar Knit" loading="lazy" src="assets/capsule/02-sculptural-collar-lilac.jpg"/>
+<div class="capsule-color-pill"></div>
+</div>
+<div class="capsule-body">
+<span class="capsule-cat" data-i18n="shop.p2.cat">02 · Knitwear</span>
+<h3 class="capsule-title" data-i18n="shop.p2.name">Sculptural Folded-Collar Knit</h3>
+<p class="capsule-desc" data-i18n="shop.p2.desc">Plush brushed alpaca cocoon pullover with an architectural cross-folded portrait collar revealing subtle collarbone.</p>
+<div class="capsule-swatches-wrap">
+<div class="capsule-color-line"><span data-i18n="shop.colorway.label">Colour</span>: <strong class="capsule-color-name">Lilac Mist</strong></div>
+<div class="capsule-swatches">
+<button aria-label="Lilac Mist" aria-pressed="true" class="capsule-swatch" data-img="assets/capsule/02-sculptural-collar-lilac.jpg" data-name-en="Lilac Mist" data-name-zh="雾灰丁香" data-variant="photo" style="background:#d6c8dc" type="button"></button>
+<button aria-label="Warm Oatmeal" aria-pressed="false" class="capsule-swatch" data-name-en="Warm Oatmeal (Edition)" data-name-zh="暖奶油燕麦（色卡可选）" data-variant="swatch" style="background:#e9dfd1" type="button"></button>
+<button aria-label="Blush Rose" aria-pressed="false" class="capsule-swatch" data-name-en="Soft Blush Rose (Edition)" data-name-zh="柔雾玫瑰粉（色卡可选）" data-variant="swatch" style="background:#e4bbb6" type="button"></button>
+</div>
+</div>
+<button class="capsule-reserve" data-i18n="shop.reserve" type="button">Reserve interest</button>
+</div>
+</article>
+
+<article class="capsule-card" data-cats="knit dopamine" data-piece="03">
+<div class="capsule-media">
+<div class="capsule-badges">
+<span class="capsule-badge" data-i18n="shop.badge.concept">Concept Preview</span>
+<span class="capsule-badge dopamine" data-i18n="shop.badge.dopamine">Dopamine</span>
+</div>
+<img alt="Layered Twist Merino Knit" loading="lazy" src="assets/capsule/03-layered-twist-sage.jpg"/>
+<div class="capsule-color-pill"></div>
+</div>
+<div class="capsule-body">
+<span class="capsule-cat" data-i18n="shop.p3.cat">03 · Knitwear</span>
+<h3 class="capsule-title" data-i18n="shop.p3.name">Layered Twist Merino Knit</h3>
+<p class="capsule-desc" data-i18n="shop.p3.desc">Smooth milk-white fine knit featuring built-in sage ribbed trompe-l'oeil edges and an asymmetric waist twist.</p>
+<div class="capsule-swatches-wrap">
+<div class="capsule-color-line"><span data-i18n="shop.colorway.label">Colour</span>: <strong class="capsule-color-name">Milk White × Sage</strong></div>
+<div class="capsule-swatches">
+<button aria-label="Milk White x Sage" aria-pressed="true" class="capsule-swatch" data-img="assets/capsule/03-layered-twist-sage.jpg" data-name-en="Milk White × Sage" data-name-zh="柔雾奶白 × 鼠尾草绿" data-variant="photo" style="background:linear-gradient(135deg,#fffaf4 55%,#9faf90 55%)" type="button"></button>
+<button aria-label="Butter Yellow x Sky Blue" aria-pressed="false" class="capsule-swatch" data-name-en="Butter Yellow × Sky Blue (Edition)" data-name-zh="奶油黄 × 晴空蓝（色卡可选）" data-variant="swatch" style="background:linear-gradient(135deg,#f3df8a 55%,#9bc4e2 55%)" type="button"></button>
+<button aria-label="Cream x Raspberry" aria-pressed="false" class="capsule-swatch" data-name-en="Cream × Raspberry Trim (Edition)" data-name-zh="奶油白 × 覆盆子粉边（色卡可选）" data-variant="swatch" style="background:linear-gradient(135deg,#f7efe3 55%,#e0859a 55%)" type="button"></button>
+</div>
+</div>
+<button class="capsule-reserve" data-i18n="shop.reserve" type="button">Reserve interest</button>
+</div>
+</article>
+
+<article class="capsule-card" data-cats="knit dopamine" data-piece="04">
+<div class="capsule-media">
+<div class="capsule-badges">
+<span class="capsule-badge" data-i18n="shop.badge.concept">Concept Preview</span>
+<span class="capsule-badge dopamine" data-i18n="shop.badge.dopamine">Dopamine</span>
+</div>
+<img alt="Monet Painterly Colorblock Knit" loading="lazy" src="assets/capsule/04-dopamine-colorblock.jpg"/>
+<div class="capsule-color-pill"></div>
+</div>
+<div class="capsule-body">
+<span class="capsule-cat" data-i18n="shop.p4.cat">04 · Dopamine Knit</span>
+<h3 class="capsule-title" data-i18n="shop.p4.name">Monet Painterly Colorblock Knit</h3>
+<p class="capsule-desc" data-i18n="shop.p4.desc">Brushed mohair-alpaca sweater in soft brushstroke blocks of butter yellow, raspberry rose, sky blue, and pistachio.</p>
+<div class="capsule-swatches-wrap">
+<div class="capsule-color-line"><span data-i18n="shop.colorway.label">Colour</span>: <strong class="capsule-color-name">Monet Oil Palette</strong></div>
+<div class="capsule-swatches">
+<button aria-label="Monet Oil Palette" aria-pressed="true" class="capsule-swatch" data-img="assets/capsule/04-dopamine-colorblock.jpg" data-name-en="Monet Oil Palette (Yellow · Rose · Sky · Pistachio)" data-name-zh="莫奈油画四色（鹅黄·玫瑰粉·天蓝·开心果）" data-variant="photo" style="background:conic-gradient(#f3df8a,#e28a9d,#9bc4e2,#b5c99a,#f3df8a)" type="button"></button>
+<button aria-label="Iris Garden Mix" aria-pressed="false" class="capsule-swatch" data-name-en="Iris Garden Mix (Lilac · Cream · Sage)" data-name-zh="鸢尾花园混色（丁香·奶油·鼠尾草）" data-variant="swatch" style="background:conic-gradient(#c4b0d0,#f7efe3,#9faf90,#c4b0d0)" type="button"></button>
+</div>
+</div>
+<button class="capsule-reserve" data-i18n="shop.reserve" type="button">Reserve interest</button>
+</div>
+</article>
+
+<article class="capsule-card" data-cats="acc dopamine" data-piece="05">
+<div class="capsule-media">
+<div class="capsule-badges">
+<span class="capsule-badge" data-i18n="shop.badge.concept">Concept Preview</span>
+<span class="capsule-badge dopamine" data-i18n="shop.badge.dopamine">Dopamine</span>
+</div>
+<img alt="Monet Brushed Fringed Scarf" loading="lazy" src="assets/capsule/05-scarf-dopamine.jpg"/>
+<div class="capsule-color-pill"></div>
+</div>
+<div class="capsule-body">
+<span class="capsule-cat" data-i18n="shop.p5.cat">05 · Accessories</span>
+<h3 class="capsule-title" data-i18n="shop.p5.name">Monet Brushed Fringed Scarf</h3>
+<p class="capsule-desc" data-i18n="shop.p5.desc">Wide double-faced cashmere-alpaca wrap—switch between cream-sage reversible and watercolour dopamine checks.</p>
+<div class="capsule-swatches-wrap">
+<div class="capsule-color-line"><span data-i18n="shop.colorway.label">Colour</span>: <strong class="capsule-color-name">Dopamine Check</strong></div>
+<div class="capsule-swatches">
+<button aria-label="Dopamine Check" aria-pressed="true" class="capsule-swatch" data-img="assets/capsule/05-scarf-dopamine.jpg" data-name-en="Watercolour Dopamine Check" data-name-zh="莫奈多巴胺水彩彩格" data-variant="photo" style="background:conic-gradient(#f3df8a,#9bc4e2,#e28a9d,#b5c99a,#f3df8a)" type="button"></button>
+<button aria-label="Cream x Sage Reversible" aria-pressed="false" class="capsule-swatch" data-img="assets/capsule/05-scarf-monet.jpg" data-name-en="Cream × Sage Double-Faced" data-name-zh="奶油 × 鼠尾草双面丁香锁边" data-variant="photo" style="background:linear-gradient(135deg,#f7efe3 50%,#9faf90 50%)" type="button"></button>
+</div>
+</div>
+<button class="capsule-reserve" data-i18n="shop.reserve" type="button">Reserve interest</button>
+</div>
+</article>
+
+<article class="capsule-card" data-cats="acc dopamine" data-piece="06">
+<div class="capsule-media">
+<div class="capsule-badges">
+<span class="capsule-badge" data-i18n="shop.badge.concept">Concept Preview</span>
+<span class="capsule-badge dopamine" data-i18n="shop.badge.dopamine">Dopamine</span>
+</div>
+<img alt="Cloud Colorblock Ribbed Beanie" loading="lazy" src="assets/capsule/06-beanie-dopamine.jpg"/>
+<div class="capsule-color-pill"></div>
+</div>
+<div class="capsule-body">
+<span class="capsule-cat" data-i18n="shop.p6.cat">06 · Accessories</span>
+<h3 class="capsule-title" data-i18n="shop.p6.name">Cloud Colorblock Ribbed Beanie</h3>
+<p class="capsule-desc" data-i18n="shop.p6.desc">Lofty wide-cuff brushed alpaca beanie pairing butter yellow with a sky blue turn-up and hand-stitched knot.</p>
+<div class="capsule-swatches-wrap">
+<div class="capsule-color-line"><span data-i18n="shop.colorway.label">Colour</span>: <strong class="capsule-color-name">Butter × Sky × Rose Knot</strong></div>
+<div class="capsule-swatches">
+<button aria-label="Butter x Sky x Rose Knot" aria-pressed="true" class="capsule-swatch" data-img="assets/capsule/06-beanie-dopamine.jpg" data-name-en="Butter × Sky × Rose Knot" data-name-zh="奶油鹅黄 × 晴空蓝 × 覆盆子粉结" data-variant="photo" style="background:linear-gradient(135deg,#f3df8a 52%,#9bc4e2 52%)" type="button"></button>
+<button aria-label="Lilac x Cream" aria-pressed="false" class="capsule-swatch" data-name-en="Lilac Mist × Cream (Edition)" data-name-zh="雾丁香 × 奶油白（色卡可选）" data-variant="swatch" style="background:linear-gradient(135deg,#c4b0d0 52%,#f7efe3 52%)" type="button"></button>
+<button aria-label="Pistachio x Ivory" aria-pressed="false" class="capsule-swatch" data-name-en="Pistachio × Ivory (Edition)" data-name-zh="开心果绿 × 象牙白（色卡可选）" data-variant="swatch" style="background:linear-gradient(135deg,#b5c99a 52%,#f7efe3 52%)" type="button"></button>
+</div>
+</div>
+<button class="capsule-reserve" data-i18n="shop.reserve" type="button">Reserve interest</button>
+</div>
+</article>
+
+<article class="capsule-card" data-cats="acc dopamine" data-piece="07">
+<div class="capsule-media">
+<div class="capsule-badges">
+<span class="capsule-badge" data-i18n="shop.badge.concept">Concept Preview</span>
+<span class="capsule-badge dopamine" data-i18n="shop.badge.dopamine">Dopamine</span>
+</div>
+<img alt="Monet Ribbed Crew Socks" loading="lazy" src="assets/capsule/07-socks-dopamine.jpg"/>
+<div class="capsule-color-pill"></div>
+</div>
+<div class="capsule-body">
+<span class="capsule-cat" data-i18n="shop.p7.cat">07 · Accessories</span>
+<h3 class="capsule-title" data-i18n="shop.p7.name">Monet Ribbed Crew Socks</h3>
+<p class="capsule-desc" data-i18n="shop.p7.desc">Soft merino-cashmere ribbed mid-calf socks in a five-shade Monet palette—butter, sky, raspberry, pistachio, and lilac.</p>
+<div class="capsule-swatches-wrap">
+<div class="capsule-color-line"><span data-i18n="shop.colorway.label">Colour</span>: <strong class="capsule-color-name">5-Pair Paintbox Set</strong></div>
+<div class="capsule-swatches">
+<button aria-label="5-Pair Paintbox Set" aria-pressed="true" class="capsule-swatch" data-img="assets/capsule/07-socks-dopamine.jpg" data-name-en="5-Pair Monet Paintbox Set" data-name-zh="莫奈五色全套组合装" data-variant="photo" style="background:conic-gradient(#f3df8a,#9bc4e2,#e28a9d,#b5c99a,#c4b0d0,#f3df8a)" type="button"></button>
+<button aria-label="Butter Yellow" aria-pressed="false" class="capsule-swatch" data-name-en="Butter Yellow" data-name-zh="奶油鹅黄" data-variant="photo" style="background:#f3df8a" type="button"></button>
+<button aria-label="Sky Blue" aria-pressed="false" class="capsule-swatch" data-name-en="Soft Sky Blue" data-name-zh="晴空天蓝" data-variant="photo" style="background:#9bc4e2" type="button"></button>
+<button aria-label="Raspberry Pink" aria-pressed="false" class="capsule-swatch" data-name-en="Raspberry Sorbet" data-name-zh="覆盆子粉" data-variant="photo" style="background:#e28a9d" type="button"></button>
+<button aria-label="Pistachio Green" aria-pressed="false" class="capsule-swatch" data-name-en="Pistachio Sage" data-name-zh="开心果绿" data-variant="photo" style="background:#b5c99a" type="button"></button>
+<button aria-label="Dusty Lilac" aria-pressed="false" class="capsule-swatch" data-name-en="Dusty Lilac" data-name-zh="烟灰丁香" data-variant="photo" style="background:#c4b0d0" type="button"></button>
+</div>
+</div>
+<button class="capsule-reserve" data-i18n="shop.reserve" type="button">Reserve interest</button>
+</div>
+</article>
 </div>
 <div class="services-grid shop-teaser">
 <article class="service-card">
@@ -2085,6 +2381,97 @@
       /* ---- 玩法提示淡出 ---- */
       var hintEl=document.getElementById('hero-hint');
       if(hintEl)setTimeout(function(){hintEl.style.opacity='.35';},12000);
+    })();
+
+    /* ============ Capsule 01 filter, colourway switcher & Private Client prefill ============ */
+    (function () {
+      var tabs = document.querySelectorAll('.capsule-tab');
+      var cards = document.querySelectorAll('#capsule-grid .capsule-card');
+      if (!cards.length) return;
+
+      function currentLang() {
+        try {
+          if (window.NoYI18n) return localStorage.getItem('noy-lang') || window.NoYI18n.detect();
+        } catch (_) {}
+        return document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en';
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) { t.classList.toggle('is-active', t === tab); });
+          cards.forEach(function (card) {
+            var cats = (card.getAttribute('data-cats') || '').split(/\s+/);
+            var show = filter === 'all' || cats.indexOf(filter) !== -1;
+            card.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+
+      function syncCardColour(card) {
+        var lang = currentLang();
+        var active = card.querySelector('.capsule-swatch[aria-pressed="true"]');
+        if (!active) return;
+        var label = active.getAttribute(lang === 'zh' ? 'data-name-zh' : 'data-name-en') || '';
+        var nameEl = card.querySelector('.capsule-color-name');
+        if (nameEl) nameEl.textContent = label;
+        var pill = card.querySelector('.capsule-color-pill');
+        var variant = active.getAttribute('data-variant');
+        if (pill) {
+          if (variant === 'swatch') {
+            pill.textContent = (lang === 'zh' ? '已选色卡：' : 'Swatch selected: ') + label;
+            pill.classList.add('show');
+          } else {
+            pill.classList.remove('show');
+          }
+        }
+      }
+
+      cards.forEach(function (card) {
+        var swatches = card.querySelectorAll('.capsule-swatch');
+        var img = card.querySelector('.capsule-media img');
+        swatches.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            swatches.forEach(function (s) { s.setAttribute('aria-pressed', s === btn ? 'true' : 'false'); });
+            var nextImg = btn.getAttribute('data-img');
+            if (nextImg && img && img.getAttribute('src') !== nextImg) {
+              img.setAttribute('src', nextImg);
+            }
+            syncCardColour(card);
+          });
+        });
+        syncCardColour(card);
+
+        var reserveBtn = card.querySelector('.capsule-reserve');
+        if (reserveBtn) {
+          reserveBtn.addEventListener('click', function () {
+            var lang = currentLang();
+            var pieceNo = card.getAttribute('data-piece') || '';
+            var titleEl = card.querySelector('.capsule-title');
+            var colorEl = card.querySelector('.capsule-color-name');
+            var pieceName = titleEl ? titleEl.textContent.trim() : '';
+            var colorName = colorEl ? colorEl.textContent.trim() : '';
+            var noteEl = document.getElementById('note');
+            var privateSec = document.getElementById('private');
+            if (noteEl) {
+              noteEl.value = lang === 'zh'
+                ? '意向款：' + pieceNo + ' · ' + pieceName + '（配色：' + colorName + '）\n期望尺码：'
+                : 'Interested in: ' + pieceNo + ' · ' + pieceName + ' (Colourway: ' + colorName + ')\nPreferred size: ';
+              noteEl.classList.remove('is-highlighted');
+              void noteEl.offsetWidth;
+              noteEl.classList.add('is-highlighted');
+            }
+            if (privateSec) {
+              privateSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            setTimeout(function () { if (noteEl) noteEl.focus(); }, 450);
+          });
+        }
+      });
+
+      document.addEventListener('noy:lang', function () {
+        cards.forEach(syncCardColour);
+      });
     })();
 </script>
 </body>
